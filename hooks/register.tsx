@@ -7,6 +7,8 @@ import { nextArrival } from './arrivals'
 import { lookAfterReload, lookAgain, wornNow } from './closet'
 import { LOOKS, nextLook, PAUSE_FOR } from './motion'
 import { COMPUTERS, HEIGHT, HELPER_WIDTH, isScreenAct, MOST_HELPERS, PER_COLUMN, PER_ROW, WIDTH } from './scenes'
+import { ROWS } from './raster'
+import { columnsFor, isNew, isSentOut, KEY, leaveTerminal, paintFor, roomIn, standInTerminal } from './terminal'
 import { hangWardrobe, openWardrobe } from './window'
 
 const START: Doing = { act: 'idle', task: null, computer: 0, helpers: [], born: 0 }
@@ -404,6 +406,11 @@ export const register: Register = on => {
     await lookAfterReload($).catch(() => undefined)
     // Whatever he was in the middle of then, such as waiting to get through, is over or will soon be heard of again.
     tell($)
+    try {
+      await $.command.register({ name: 'clawd', description: 'Open Clawd’s wardrobe, or /clawd off and /clawd on' })
+    } catch {
+      // He still works without his command.
+    }
 
     return next(e)
   })
@@ -622,6 +629,28 @@ export const register: Register = on => {
   })
 
   hangWardrobe(on)
+  standInTerminal(on)
+
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.surface !== 'terminal' || e.props.hasSurvey) return next(e)
+    // Too short or too narrow a window has no room for him.
+    if ((await isSentOut($)) || e.props.maxRows < ROWS || e.props.bodyColumns < columnsFor(0)) {
+      leaveTerminal()
+      return next(e)
+    }
+
+    const { Box, Raster } = $.ui.resolve(e)
+    const doing = await read($, crew)
+    const everyone = await wornNow($)
+    const way = isNew() ? await arrives($) : undefined
+    const { columns, cells } = paintFor($, e.requestId, roomIn(e.props.bodyColumns), doing, everyone, way)
+
+    return (
+      <Box justifyContent="flex-end">
+        <Raster key={KEY} columns={columns} rows={ROWS} cells={cells} />
+      </Box>
+    )
+  })
 
   // Comes from his own drawing, on a right-click on him, and only ever says this one thing.
   on('ui.message', ($, e, next) => {
@@ -639,7 +668,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
-    // The terminal draws whole cells only, too coarse for him.
+    // The terminal has its own drawing, in `terminal.tsx`.
     if (e.surface !== 'desktop') {
       return next(e)
     }

@@ -1,12 +1,14 @@
 {
-  "name": "busy-clawd",
-  "owner": { "name": "samyin999" },
-  "description": "busy-clawd, a small Clawd on the message box who acts out what Claude is doing.",
+  "name": "busy-clawd-cli",
+  "owner": {
+    "name": "zeroject"
+  },
+  "description": "busy-clawd with Clawd in the terminal as well as the desktop app.",
   "plugins": [
     {
       "name": "busy-clawd",
       "source": "./",
-      "description": "A small Clawd on the message box who acts out what Claude is doing."
+      "description": "busy-clawd with Clawd in the terminal as well as the desktop app."
     }
   ]
 }

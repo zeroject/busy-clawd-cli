@@ -1,11 +1,21 @@
 {
   "name": "busy-clawd",
-  "version": "1.5.0",
-  "description": "A small Clawd on the message box who acts out what Claude is doing. Changes nothing else about how Claude Code looks.",
-  "author": { "name": "samyin999", "url": "https://github.com/samyin999" },
-  "homepage": "https://github.com/samyin999/busy-clawd",
-  "repository": "https://github.com/samyin999/busy-clawd",
+  "version": "1.6.0",
+  "description": "A small Clawd above the Claude Code prompt and on the desktop message box who acts out what Claude is doing.",
+  "author": {
+    "name": "samyin999",
+    "url": "https://github.com/samyin999"
+  },
+  "homepage": "https://github.com/zeroject/busy-clawd-cli",
+  "repository": "https://github.com/zeroject/busy-clawd-cli",
   "license": "MIT",
-  "keywords": ["clawd", "mascot", "desktop", "mod", "pixel-art"],
+  "keywords": [
+    "clawd",
+    "mascot",
+    "desktop",
+    "mod",
+    "pixel-art",
+    "terminal"
+  ],
   "types": "./types/index.d.ts"
 }
